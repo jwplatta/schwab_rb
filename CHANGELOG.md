@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-11
+
+### Fixed
+- Use HTTP/1.1 for Schwab streaming WebSocket connections to avoid HTTP/2 stream resets.
+
 ## [1.0.6] - 2026-11-13
 
 ### Changed
