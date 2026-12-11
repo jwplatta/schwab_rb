@@ -140,7 +140,7 @@ module SchwabRb
 
       def open_websocket
         url = @streamer_info.streamer_socket_url
-        endpoint = Async::HTTP::Endpoint.parse(url)
+        endpoint = Async::HTTP::Endpoint.parse(url, alpn_protocols: ["http/1.1"])
         @connection = Async::WebSocket::Client.connect(endpoint)
       end
 

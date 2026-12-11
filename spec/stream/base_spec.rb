@@ -46,6 +46,21 @@ RSpec.describe SchwabRb::Stream::Base do
 
   subject(:stream) { described_class.new(rest_client) }
 
+  describe "#open_websocket" do
+    it "negotiates HTTP/1.1 for the streaming endpoint" do
+      stream.instance_variable_set(:@streamer_info, streamer_info)
+      connection = double("connection")
+      expect(Async::WebSocket::Client).to receive(:connect) do |endpoint|
+        expect(endpoint.alpn_protocols).to eq(["http/1.1"])
+        expect(endpoint.path).to eq("/ws")
+        connection
+      end
+
+      stream.send(:open_websocket)
+      expect(stream.instance_variable_get(:@connection)).to eq(connection)
+    end
+  end
+
   describe "#on" do
     it "registers a handler for a service" do
       events = []
